@@ -232,7 +232,8 @@
             "type": "quantitative",
             "axis": {
               "title": "Year",
-              "format": "d"
+              "format": "d",
+              "tickCount": 6
             },
             "scale": {
               "domainMin": 1749,
