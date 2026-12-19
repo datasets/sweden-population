@@ -1,0 +1,290 @@
+{
+  "name": "sweden-population",
+  "title": "Sweden Population, Births, Deaths and Migration since 1749",
+  "description": "Sweden's birth rate fell to 9 per 1,000 people in 2025, the lowest in 277 years of records and a quarter of its 1750s level; in the 1773 famine more than twice as many people died as were born. Population, births, deaths, immigration, emigration, new citizens, marriages and divorces in Sweden every year from 1749 to 2025, with rates per 1,000 people and figures by sex, from Statistics Sweden. Updated annually.",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero: Statistics Sweden's open data is free to use, share and adapt without restrictions. Credit is appreciated: Statistics Sweden (SCB).",
+      "path": "https://www.scb.se/en/services/open-data-api/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Sweden (SCB), Population and population changes in Sweden by sex, 1749-2025 (table BE0101G/BefUtvKon1749), PxWeb API",
+      "path": "https://api.scb.se/OV0104/v1/doris/en/ssd/BE/BE0101/BE0101G/BefUtvKon1749"
+    },
+    {
+      "title": "Statistics Sweden, Statistical Database: Population and population changes 1749-",
+      "path": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BE__BE0101__BE0101G/BefUtvKon1749/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "population": {
+          "key": "year",
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "population",
+      "path": "data/population.csv",
+      "title": "Sweden's population and population changes every year since 1749, with rates per 1,000 people",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Population at the end of the year (31 December)."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Live births during the year."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths during the year."
+          },
+          {
+            "name": "immigrations",
+            "type": "integer",
+            "description": "People registered as moving to Sweden during the year (from 1875)."
+          },
+          {
+            "name": "emigrations",
+            "type": "integer",
+            "description": "People registered as moving out of Sweden during the year (from 1851)."
+          },
+          {
+            "name": "citizenship_changes",
+            "type": "integer",
+            "description": "People who became Swedish citizens during the year (from 1900)."
+          },
+          {
+            "name": "marriages",
+            "type": "integer",
+            "description": "Marriages during the year."
+          },
+          {
+            "name": "divorces",
+            "type": "integer",
+            "description": "Divorces during the year (from 1831)."
+          },
+          {
+            "name": "natural_increase",
+            "type": "integer",
+            "description": "Births minus deaths (negative when more people died than were born). Calculated by DataHub."
+          },
+          {
+            "name": "birth_rate",
+            "type": "number",
+            "description": "Live births per 1,000 people, using the average of the start- and end-of-year population (end-of-year population for 1749). Calculated by DataHub."
+          },
+          {
+            "name": "death_rate",
+            "type": "number",
+            "description": "Deaths per 1,000 people, using the average of the start- and end-of-year population (end-of-year population for 1749). Calculated by DataHub."
+          },
+          {
+            "name": "immigration_rate",
+            "type": "number",
+            "description": "Immigrations per 1,000 people, using the average of the start- and end-of-year population (end-of-year population for 1749). Calculated by DataHub."
+          },
+          {
+            "name": "emigration_rate",
+            "type": "number",
+            "description": "Emigrations per 1,000 people, using the average of the start- and end-of-year population (end-of-year population for 1749). Calculated by DataHub."
+          },
+          {
+            "name": "marriage_rate",
+            "type": "number",
+            "description": "Marriages per 1,000 people, using the average of the start- and end-of-year population (end-of-year population for 1749). Calculated by DataHub."
+          },
+          {
+            "name": "divorce_rate",
+            "type": "number",
+            "description": "Divorces per 1,000 people, using the average of the start- and end-of-year population (end-of-year population for 1749). Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "population-by-sex",
+      "path": "data/population-by-sex.csv",
+      "title": "Sweden's population, births, deaths and migration by sex every year since 1749",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "sex"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "Men, Women or Total. Births are counted by the sex of the child.",
+            "constraints": {
+              "enum": [
+                "Men",
+                "Women",
+                "Total"
+              ]
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Population at the end of the year (31 December)."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Live births during the year."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths during the year."
+          },
+          {
+            "name": "immigrations",
+            "type": "integer",
+            "description": "People registered as moving to Sweden during the year (from 1875)."
+          },
+          {
+            "name": "emigrations",
+            "type": "integer",
+            "description": "People registered as moving out of Sweden during the year (from 1851)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "births-deaths",
+      "title": "Sweden's birth rate in 2025 was the lowest in 277 years of records",
+      "description": "Live births and deaths per 1,000 people in Sweden each year since 1749 (Statistics Sweden; rates calculated by DataHub).",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "fold": [
+              "birth_rate",
+              "death_rate"
+            ],
+            "as": [
+              "measure",
+              "rate"
+            ]
+          },
+          {
+            "calculate": "datum.measure == 'birth_rate' ? 'Births' : 'Deaths'",
+            "as": "series"
+          },
+          {
+            "calculate": "toNumber(datum.rate)",
+            "as": "v"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.6
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": "Year",
+              "format": "d"
+            },
+            "scale": {
+              "domainMin": 1749,
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "axis": {
+              "title": "Per 1,000 people"
+            },
+            "scale": {
+              "domainMin": 0
+            }
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Births",
+                "Deaths"
+              ],
+              "range": [
+                "#2563eb",
+                "#111827"
+              ]
+            },
+            "legend": {
+              "orient": "top"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "series",
+              "title": "Series"
+            },
+            {
+              "field": "yr",
+              "title": "Year",
+              "format": "d"
+            },
+            {
+              "field": "v",
+              "title": "Per 1,000 people",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
