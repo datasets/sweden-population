@@ -1,7 +1,7 @@
 {
   "name": "sweden-population",
   "title": "Sweden Population, Births, Deaths and Migration since 1749",
-  "description": "Sweden's birth rate fell to 9 per 1,000 people in 2025, the lowest in 277 years of records about a quarter of its 1750s level; in the famine year 1773 deaths outnumbered births two to one. Population, births, deaths, immigration, emigration, new citizens, marriages and divorces in Sweden every year from 1749 to 2025, with rates per 1,000 people and figures by sex, from Statistics Sweden. Updated annually.",
+  "description": "Sweden's birth rate fell to 9 per 1,000 people in 2025, the lowest in 277 years of records and about a quarter of its level in the 1750s. Population, births, deaths, migration, marriages and divorces every year since 1749.",
   "licenses": [
     {
       "name": "CC0-1.0",
@@ -191,7 +191,7 @@
     {
       "name": "births-deaths",
       "title": "Sweden's birth rate in 2025 was the lowest in 277 years of records",
-      "description": "Live births and deaths per 1,000 people in Sweden each year since 1749 (Statistics Sweden; rates calculated by DataHub).",
+      "description": "Live births and deaths per 1,000 people in Sweden each year since 1749. In the famine year 1773 there were twice as many deaths as births.",
       "resources": [
         "population"
       ],
@@ -234,7 +234,8 @@
             "axis": {
               "title": "Year",
               "format": "d",
-              "tickCount": 6
+              "tickCount": 6,
+              "grid": false
             },
             "scale": {
               "domainMin": 1749,
@@ -261,8 +262,8 @@
                 "Deaths"
               ],
               "range": [
-                "#2563eb",
-                "#111827"
+                "#111827",
+                "#8b929d"
               ]
             },
             "legend": {
