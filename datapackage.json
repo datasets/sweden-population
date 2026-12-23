@@ -1,7 +1,7 @@
 {
   "name": "sweden-population",
-  "title": "Sweden Population, Births, Deaths and Migration since 1749",
-  "description": "Sweden's birth rate fell to 9 per 1,000 people in 2025, the lowest in 277 years of records and about a quarter of its level in the 1750s. Population, births, deaths, migration, marriages and divorces every year since 1749.",
+  "title": "Sweden Population, Births and Deaths since 1749",
+  "description": "Sweden's birth rate fell to 9 per 1,000 people in 2025, the lowest in 277 years of records and about a quarter of its level in the 1750s. Population, births, deaths and marriages every year since 1749, with divorces from 1831 and migration from 1851.",
   "licenses": [
     {
       "name": "CC0-1.0",
